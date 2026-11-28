@@ -1,0 +1,12 @@
+{
+  "steps": [
+    {
+      "step": "activatePlugin",
+      "pluginPath": "sitevibe/sitevibe.php"
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php define('SITEVIBE_TEST', true); require '/sv-tests/smoke.php';"
+    }
+  ]
+}

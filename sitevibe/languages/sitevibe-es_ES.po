@@ -1,0 +1,252 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: SiteVibe Operator 0.5.0\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: sitevibe\n"
+
+msgid "Activate SiteVibe separately on each site."
+msgstr "Activa SiteVibe en cada sitio por separado."
+
+msgid "An OAuth client has successfully used a tool on this site."
+msgstr "Un cliente OAuth ha utilizado una herramienta en este sitio."
+
+msgid "Applied"
+msgstr "Aplicado"
+
+msgid "Apply permitted changes directly"
+msgstr "Aplicar directamente los cambios permitidos"
+
+msgid "Approve and apply"
+msgstr "Aprobar y aplicar"
+
+msgid "Approve connection"
+msgstr "Aprobar conexión"
+
+msgid "Assistant keys"
+msgstr "Claves de los asistentes"
+
+msgid "Assistant name"
+msgstr "Nombre del asistente"
+
+msgid ""
+"Authorize this assistant with the permissions configured for this site."
+msgstr ""
+"Autoriza este asistente con los permisos configurados para este sitio."
+
+msgid "Cannot issue authorization code."
+msgstr "No se pudo emitir el código de autorización."
+
+msgid ""
+"Choose OAuth and automatic registration (DCR). Leave the client ID and "
+"secret empty. Sign in to this WordPress site as the connection owner, "
+"approve access and finish adding the app."
+msgstr ""
+"Elige OAuth y registro automático (DCR). Deja vacíos el ID y el secreto. "
+"Inicia sesión en WordPress como propietario de la conexión, aprueba el "
+"acceso y termina de añadir la aplicación."
+
+msgid ""
+"Choose OAuth, Sign in now and Register automatically. Approve in WordPress, "
+"then enable this connector in the conversation."
+msgstr ""
+"Elige OAuth, Sign in now y Register automatically. Aprueba el acceso en "
+"WordPress y activa el conector en la conversación."
+
+msgid "Connect an assistant"
+msgstr "Conectar un asistente"
+
+msgid "Connection guide"
+msgstr "Guía de conexión"
+
+msgid "Connection owner required."
+msgstr "Solo el propietario de la conexión puede realizar esta acción."
+
+msgid "Could not create client key."
+msgstr "No se pudo crear la clave del cliente."
+
+msgid ""
+"Create a separate connection for each site in the same AI account. Use the "
+"site domain in its name."
+msgstr ""
+"Crea una conexión por sitio en la misma cuenta e incluye el dominio en el "
+"nombre."
+
+msgid "Create assistant key"
+msgstr "Crear clave del asistente"
+
+msgid "Disconnect all clients"
+msgstr "Desconectar todos los clientes"
+
+msgid "Enable site access"
+msgstr "Habilitar acceso al sitio"
+
+msgid ""
+"Enable site access below. In Claude, open Customize → Connectors and add a "
+"custom web connector. Enter this site’s name and MCP address."
+msgstr ""
+"Habilita el acceso abajo. En Claude abre Customize → Connectors y añade un "
+"conector web personalizado con el nombre del sitio y su dirección MCP."
+
+msgid ""
+"Enable site access. Under Assistant keys, enter a label for this client, "
+"choose Read only for your first test, and create the key."
+msgstr ""
+"Habilita el acceso. En Claves de los asistentes, escribe un nombre para el "
+"cliente, elige Solo lectura para la primera prueba y crea la clave."
+
+msgid "Failed"
+msgstr "Fallido"
+
+msgid "Forbidden"
+msgstr "Acceso denegado"
+
+msgid "HTTPS required."
+msgstr "Se requiere HTTPS."
+
+msgid ""
+"If a different site answers, refresh the tool list and select only the "
+"intended connector. If a change is pending, open its entry in the history "
+"below to review it."
+msgstr ""
+"Si responde otro sitio, actualiza la lista de herramientas y selecciona solo"
+" el conector correcto. Revisa los cambios pendientes desde el historial de "
+"abajo."
+
+msgid ""
+"In Claude Code, approve the project server when prompted. In Gemini CLI, "
+"open the project from a folder you trust and confirm folder trust when "
+"prompted."
+msgstr ""
+"En Claude Code, aprueba el servidor del proyecto cuando se solicite. En "
+"Gemini CLI, abre una carpeta de proyecto de confianza y confirma que confías"
+" en ella cuando se solicite."
+
+msgid "Invalid SiteVibe authorization request."
+msgstr "La solicitud de autorización de SiteVibe no es válida."
+
+msgid "Invalid access policy."
+msgstr "El nivel de acceso no es válido."
+
+msgid "Invalid client label or scope."
+msgstr "El nombre o el nivel de acceso del cliente no es válido."
+
+msgid ""
+"Keep this key in your client’s private configuration. It is shown only once."
+msgstr ""
+"Guarda esta clave en la configuración privada del cliente. Solo se muestra "
+"una vez."
+
+msgid "Last OAuth identity check"
+msgstr "Última comprobación de identidad con OAuth"
+
+msgid ""
+"Merge this server entry into your settings file, preserving existing "
+"connections."
+msgstr ""
+"Añade esta entrada a tu archivo de configuración conservando las conexiones "
+"existentes."
+
+msgid "Newer"
+msgstr "Más recientes"
+
+msgid "No requests yet."
+msgstr "Aún no hay solicitudes."
+
+msgid "Older"
+msgstr "Más antiguas"
+
+msgid "Open ChatGPT apps"
+msgstr "Abrir aplicaciones de ChatGPT"
+
+msgid ""
+"Open ChatGPT apps using the button below. In app settings, create a custom "
+"MCP app and paste the HTTPS address shown above. Availability depends on "
+"your workspace."
+msgstr ""
+"Abre las aplicaciones de ChatGPT con el botón de abajo. En los ajustes crea "
+"una aplicación MCP personalizada y pega la dirección HTTPS indicada arriba. "
+"Su disponibilidad depende de tu espacio de trabajo."
+
+msgid "Pending review"
+msgstr "Pendiente de revisión"
+
+msgid "Primary and OAuth permissions"
+msgstr "Permisos de conexión principal y OAuth"
+
+msgid "Processing"
+msgstr "En curso"
+
+msgid "Read only"
+msgstr "Solo lectura"
+
+msgid "Reject request"
+msgstr "Rechazar solicitud"
+
+msgid "Rejected"
+msgstr "Rechazado"
+
+msgid "Requests and change history"
+msgstr "Solicitudes e historial de cambios"
+
+msgid ""
+"Restart the client from that environment and run /mcp to inspect the "
+"available tools."
+msgstr ""
+"Reinicia el cliente desde ese entorno y ejecuta /mcp para ver las "
+"herramientas disponibles."
+
+msgid "Review changes in WordPress"
+msgstr "Revisar cambios en WordPress"
+
+msgid "Revoke this key"
+msgstr "Revocar esta clave"
+
+msgid "Save permissions"
+msgstr "Guardar permisos"
+
+msgid ""
+"Save the key in the environment variable below on the computer running the "
+"client. Keep its value out of chats and source control."
+msgstr ""
+"Guarda la clave en la siguiente variable de entorno del equipo donde "
+"ejecutas el cliente. Mantenla fuera del chat y del repositorio."
+
+msgid ""
+"Select this connector in a new chat. Ask it to run the tool below and return"
+" the site name and URL. Compare the returned URL with the one below before "
+"requesting changes."
+msgstr ""
+"Selecciona este conector en un chat nuevo. Pide que ejecute la herramienta "
+"indicada y devuelva el nombre y la URL del sitio. Antes de pedir cambios "
+"compara la URL con la de abajo."
+
+msgid "Set up and open ChatGPT"
+msgstr "Configurar y abrir ChatGPT"
+
+msgid "Site access is enabled. Verify the destination in your assistant."
+msgstr "El acceso está habilitado. Comprueba el sitio desde tu asistente."
+
+msgid "Site identity tool"
+msgstr "Herramienta de identidad del sitio"
+
+msgid "SiteVibe settings"
+msgstr "Ajustes de SiteVibe"
+
+msgid "Snippet drafts"
+msgstr "Borradores de fragmentos de código"
+
+msgid "Upload preview"
+msgstr "Vista previa de la carga"
+
+msgid "Verify the destination"
+msgstr "Verificar el sitio de destino"
+
+msgid "View snippet drafts"
+msgstr "Ver borradores de fragmentos de código"
+
+msgid "Last integration error"
+msgstr "Último error de integración"

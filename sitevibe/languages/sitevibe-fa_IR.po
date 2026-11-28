@@ -1,0 +1,248 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: SiteVibe Operator 0.5.0\n"
+"Language: fa_IR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: sitevibe\n"
+
+msgid "Activate SiteVibe separately on each site."
+msgstr "SiteVibe را در هر سایت جداگانه فعال کنید."
+
+msgid "An OAuth client has successfully used a tool on this site."
+msgstr "یک دستیار با OAuth ابزاری را روی این سایت اجرا کرده است."
+
+msgid "Applied"
+msgstr "اجرا شد"
+
+msgid "Apply permitted changes directly"
+msgstr "اجرای مستقیم تغییرات مجاز"
+
+msgid "Approve and apply"
+msgstr "تأیید و اجرا"
+
+msgid "Approve connection"
+msgstr "تأیید اتصال"
+
+msgid "Assistant keys"
+msgstr "کلیدهای دستیار"
+
+msgid "Assistant name"
+msgstr "نام دستیار"
+
+msgid ""
+"Authorize this assistant with the permissions configured for this site."
+msgstr "اتصال این دستیار به همین سایت با مجوز تعیین‌شده در پیشخوان"
+
+msgid "Cannot issue authorization code."
+msgstr "صدور کد مجوز انجام نشد."
+
+msgid ""
+"Choose OAuth and automatic registration (DCR). Leave the client ID and "
+"secret empty. Sign in to this WordPress site as the connection owner, "
+"approve access and finish adding the app."
+msgstr ""
+"OAuth و ثبت خودکار (DCR) را انتخاب کنید. شناسه و رمز کلاینت را خالی بگذارید."
+" با حساب مدیر سازندهٔ اتصال وارد همین وردپرس شوید، دسترسی را تأیید و افزودن "
+"برنامه را تکمیل کنید."
+
+msgid ""
+"Choose OAuth, Sign in now and Register automatically. Approve in WordPress, "
+"then enable this connector in the conversation."
+msgstr ""
+"OAuth، سپس Sign in now و Register automatically را انتخاب کنید. مجوز را در "
+"وردپرس تأیید کنید و در گفتگو همین اتصال را فعال کنید."
+
+msgid "Connect an assistant"
+msgstr "اتصال به دستیار"
+
+msgid "Connection guide"
+msgstr "راهنمای گام‌به‌گام اتصال"
+
+msgid "Connection owner required."
+msgstr "فقط سازندهٔ اتصال می‌تواند این کار را انجام دهد."
+
+msgid "Could not create client key."
+msgstr "ساخت کلید دستیار انجام نشد."
+
+msgid ""
+"Create a separate connection for each site in the same AI account. Use the "
+"site domain in its name."
+msgstr ""
+"برای هر سایت در همان حساب دستیار یک اتصال جدا بسازید. دامنه را در نام اتصال "
+"بگذارید."
+
+msgid "Create assistant key"
+msgstr "ساخت کلید اختصاصی"
+
+msgid "Disconnect all clients"
+msgstr "قطع اتصال همهٔ دستیارها"
+
+msgid "Enable site access"
+msgstr "فعال‌سازی دسترسی سایت"
+
+msgid ""
+"Enable site access below. In Claude, open Customize → Connectors and add a "
+"custom web connector. Enter this site’s name and MCP address."
+msgstr ""
+"دسترسی سایت را در پایین فعال کنید. در Claude از Customize ← Connectors یک "
+"اتصال وب سفارشی اضافه کنید. نام و نشانی MCP همین سایت را وارد کنید."
+
+msgid ""
+"Enable site access. Under Assistant keys, enter a label for this client, "
+"choose Read only for your first test, and create the key."
+msgstr ""
+"دسترسی سایت را فعال کنید. در «کلیدهای دستیار» نام این کلاینت را بنویسید، "
+"برای آزمون اول «فقط خواندن» را انتخاب و کلید را بسازید."
+
+msgid "Failed"
+msgstr "ناموفق"
+
+msgid "Forbidden"
+msgstr "دسترسی مجاز نیست"
+
+msgid "HTTPS required."
+msgstr "اتصال HTTPS لازم است."
+
+msgid ""
+"If a different site answers, refresh the tool list and select only the "
+"intended connector. If a change is pending, open its entry in the history "
+"below to review it."
+msgstr ""
+"اگر سایت دیگری پاسخ داد، فهرست ابزارها را تازه کنید و فقط اتصال پروژهٔ "
+"موردنظر را انتخاب کنید. درخواست در انتظار تأیید را از سابقهٔ پایین صفحه "
+"بازبینی کنید."
+
+msgid ""
+"In Claude Code, approve the project server when prompted. In Gemini CLI, "
+"open the project from a folder you trust and confirm folder trust when "
+"prompted."
+msgstr ""
+"در Claude Code، وقت نمایش درخواست، سرور این پروژه را تأیید کنید. Gemini CLI "
+"را در پوشهٔ پروژه‌ای که به آن اعتماد دارید باز کنید و هنگام درخواست، اعتماد "
+"به آن پوشه را تأیید کنید."
+
+msgid "Invalid SiteVibe authorization request."
+msgstr "درخواست مجوز SiteVibe نامعتبر است."
+
+msgid "Invalid access policy."
+msgstr "سطح دسترسی نامعتبر است."
+
+msgid "Invalid client label or scope."
+msgstr "نام یا سطح دسترسی دستیار نامعتبر است."
+
+msgid ""
+"Keep this key in your client’s private configuration. It is shown only once."
+msgstr ""
+"این کلید فقط همین یک بار نمایش داده می‌شود. آن را در تنظیمات خصوصی دستیار "
+"خود نگه دارید."
+
+msgid "Last OAuth identity check"
+msgstr "آخرین بررسی هویت سایت با OAuth"
+
+msgid ""
+"Merge this server entry into your settings file, preserving existing "
+"connections."
+msgstr ""
+"این ورودی سرور را در فایل تنظیمات اضافه کنید و اتصال‌های موجود را حفظ کنید."
+
+msgid "Newer"
+msgstr "جدیدتر"
+
+msgid "No requests yet."
+msgstr "درخواستی ثبت نشده است."
+
+msgid "Older"
+msgstr "قدیمی‌تر"
+
+msgid "Open ChatGPT apps"
+msgstr "باز کردن افزونه‌های ChatGPT"
+
+msgid ""
+"Open ChatGPT apps using the button below. In app settings, create a custom "
+"MCP app and paste the HTTPS address shown above. Availability depends on "
+"your workspace."
+msgstr ""
+"با دکمهٔ پایین صفحه وارد برنامه‌های ChatGPT شوید. در تنظیمات، یک برنامهٔ MCP"
+" سفارشی بسازید و نشانی HTTPS بالای صفحه را وارد کنید. نمایش این گزینه به "
+"فضای کار شما بستگی دارد."
+
+msgid "Pending review"
+msgstr "در انتظار بررسی"
+
+msgid "Primary and OAuth permissions"
+msgstr "اجازهٔ اتصال اصلی و OAuth"
+
+msgid "Processing"
+msgstr "در حال اجرا"
+
+msgid "Read only"
+msgstr "فقط خواندن"
+
+msgid "Reject request"
+msgstr "رد درخواست"
+
+msgid "Rejected"
+msgstr "رد شد"
+
+msgid "Requests and change history"
+msgstr "درخواست‌ها و سابقهٔ تغییرات"
+
+msgid ""
+"Restart the client from that environment and run /mcp to inspect the "
+"available tools."
+msgstr "کلاینت را از همان محیط دوباره اجرا کنید و با /mcp ابزارها را ببینید."
+
+msgid "Review changes in WordPress"
+msgstr "تأیید تغییرات در وردپرس"
+
+msgid "Revoke this key"
+msgstr "لغو همین کلید"
+
+msgid "Save permissions"
+msgstr "ذخیرهٔ اجازه"
+
+msgid ""
+"Save the key in the environment variable below on the computer running the "
+"client. Keep its value out of chats and source control."
+msgstr ""
+"روی رایانه‌ای که کلاینت را اجرا می‌کند کلید را در متغیر محیطی زیر ذخیره "
+"کنید. مقدار کلید را خصوصی نگه دارید و در چت یا گیت قرار ندهید."
+
+msgid ""
+"Select this connector in a new chat. Ask it to run the tool below and return"
+" the site name and URL. Compare the returned URL with the one below before "
+"requesting changes."
+msgstr ""
+"در یک چت جدید همین اتصال را انتخاب کنید. بخواهید ابزار زیر را فراخوانی کند و"
+" نام و نشانی سایت را برگرداند. پیش از درخواست تغییر، نشانی پاسخ را با نشانی "
+"زیر مقایسه کنید."
+
+msgid "Set up and open ChatGPT"
+msgstr "راه‌اندازی و رفتن به ChatGPT"
+
+msgid "Site access is enabled. Verify the destination in your assistant."
+msgstr "دسترسی فعال است. هویت سایت را از داخل دستیار بررسی کنید."
+
+msgid "Site identity tool"
+msgstr "نام ابزار تشخیص همین سایت"
+
+msgid "SiteVibe settings"
+msgstr "تنظیمات SiteVibe"
+
+msgid "Snippet drafts"
+msgstr "پیش‌نویس‌های اسنیپت"
+
+msgid "Upload preview"
+msgstr "پیش‌نمایش بارگذاری"
+
+msgid "Verify the destination"
+msgstr "بررسی سایت مقصد"
+
+msgid "View snippet drafts"
+msgstr "مشاهدهٔ اسنیپت‌های پیش‌نویس"
+
+msgid "Last integration error"
+msgstr "آخرین خطای یکپارچه‌سازی"
