@@ -1,0 +1,13 @@
+name: Check plugin
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check PHP syntax
+        run: find sitevibe -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Build and verify ZIP files
+        run: python3 tools/package.py
