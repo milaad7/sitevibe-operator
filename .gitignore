@@ -1,0 +1,12 @@
+/dist/
+node_modules/
+__pycache__/
+*.pyc
+.env
+.env.*
+.mcp.json
+.gemini/
+wp-config.php
+*.log
+.DS_Store
+Thumbs.db
