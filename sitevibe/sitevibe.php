@@ -2,7 +2,7 @@
 /**
  * Plugin Name: SiteVibe Operator
  * Description: A self-hosted MCP endpoint for reviewed WordPress site operations.
- * Version: 0.5.0
+ * Version: 0.6.1
  * Requires at least: 6.6
  * Requires PHP: 8.1
  * License: GPL-2.0-or-later
@@ -15,7 +15,10 @@ namespace SiteVibe;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = '0.5.0';
+const VERSION = '0.6.1';
+
+require_once __DIR__ . '/includes/taxonomies.php';
+add_action( 'init', __NAMESPACE__ . '\\load_managed_taxonomies', 25 );
 
 require_once __DIR__ . '/includes/tools.php';
 require_once __DIR__ . '/includes/queue.php';

@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: SiteVibe Operator 0.5.0\n"
+"Project-Id-Version: SiteVibe Operator 0.5.1\n"
 "Language: de_DE\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -252,3 +252,46 @@ msgstr "Codeentwürfe anzeigen"
 
 msgid "Last integration error"
 msgstr "Letzter Integrationsfehler"
+
+msgid "Manual OAuth client"
+msgstr "Manueller OAuth-Client"
+
+msgid "Paste the exact redirect URI copied from your assistant."
+msgstr "Füge die genaue, aus dem Assistenten kopierte Weiterleitungs-URI ein."
+
+msgid "Generate Client ID and secret"
+msgstr "Client-ID und Geheimnis erzeugen"
+
+msgid "Unknown redirect URI. Copy it directly from the assistant."
+msgstr ""
+"Unbekannte Weiterleitungs-URI. Kopiere sie direkt aus dem Assistenten."
+
+msgid ""
+"Copy these values into the OAuth fields in your assistant. This secret is "
+"shown once."
+msgstr ""
+"Kopiere diese Werte in die OAuth-Felder des Assistenten. Das Geheimnis wird "
+"nur einmal angezeigt."
+
+msgid ""
+"Enable site access. In Gemini Connected Apps, add a custom app, paste the "
+"MCP URL above and select Next."
+msgstr ""
+"Aktiviere den Website-Zugriff. Füge in Gemini unter Connected Apps eine "
+"eigene App hinzu, trage die MCP-URL ein und wähle Next."
+
+msgid ""
+"If automatic registration fails, select Copy redirect URI in Gemini. Paste "
+"it into Manual OAuth client below, then copy the generated Client ID and "
+"secret into Additional settings in Gemini."
+msgstr ""
+"Falls die automatische Registrierung fehlschlägt, wähle in Gemini Copy "
+"redirect URI. Füge die URI unter Manueller OAuth-Client ein und übertrage ID"
+" und Geheimnis in Additional settings in Gemini."
+
+msgid ""
+"Approve on this WordPress site. Select the app with @ in Gemini and ask it "
+"to read the site name and URL."
+msgstr ""
+"Genehmige den Zugriff in WordPress. Wähle die App in Gemini mit @ aus und "
+"frage nach Namen und URL der Website."

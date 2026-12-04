@@ -33,16 +33,35 @@ function install( $network_wide ) {
 }
 
 function baseline( $name, $args ) {
+	if ( in_array( $name, array( 'custom_content_terms', 'custom_content_update' ), true ) ) {
+		$post = get_post( $args['id'] );
+		if ( ! $post || $args['type'] !== $post->post_type || ! current_user_can( 'edit_post', $post->ID ) ) {
+			throw new \DomainException( 'Invalid target for this editorial type.' );
+		}
+		$current = perform( 'content_read', array( 'id' => $post->ID ) );
+		return hash( 'sha256', wp_json_encode( array( $current, $post->post_content ) ) );
+	}
+	if ( 'ability_run' === $name ) {
+		return hash( 'sha256', wp_json_encode( perform( 'ability_describe', array( 'ability' => $args['ability'] ) ) ) );
+	}
+	if ( 'taxonomy_update' === $name || 'taxonomy_create' === $name ) {
+		return hash( 'sha256', wp_json_encode( get_option( 'sitevibe_taxonomies', array() )[ $args['taxonomy'] ] ?? null ) );
+	}
 	$read = array( 'posts_update' => 'posts_read', 'pages_update' => 'pages_read', 'products_update' => 'products_read', 'theme_css_set' => 'theme_css_read', 'settings_update' => 'settings_read', 'elementor_text' => 'elementor_outline' );
+	$read += array( 'product_categories_update' => 'product_categories_read', 'terms_update' => 'terms_read', 'yoast_seo_update' => 'yoast_seo_read', 'term_meta_update' => 'term_meta_read', 'elementor_query_update' => 'elementor_queries_read' );
 	foreach ( array( 'elementor_template_append', 'elementor_template_reorder', 'elementor_template_move', 'elementor_template_widget', 'elementor_template_rules', 'elementor_template_publish' ) as $operation ) {
 		$read[ $operation ] = 'elementor_template_read';
 	}
 	$read['orders_set_status'] = 'orders_read';
+	$read['content_meta_update'] = 'content_meta_read';
 	$read['rank_math_update'] = 'rank_math_read';
 	$read['posts_restore_revision'] = 'posts_read';
 	$read['pages_restore_revision'] = 'pages_read';
 	$read['templates_update'] = 'templates_read';
 	$read['template_parts_update'] = 'template_parts_read';
+	if ( str_starts_with( $name, 'cpt_' ) && str_ends_with( $name, '_update' ) ) {
+		$read[ $name ] = substr( $name, 0, -7 ) . '_read';
+	}
 	foreach ( array( 'woocommerce_weight_unit', 'woocommerce_dimension_unit' ) as $unit ) {
 		$read[ $unit . '_set' ] = $unit . '_read';
 	}
@@ -54,7 +73,7 @@ function baseline( $name, $args ) {
 		return hash( 'sha256', wp_json_encode( array( $post->post_excerpt, get_post_meta( $post->ID, '_wp_attachment_image_alt', true ) ) ) );
 	}
 	$read = apply_filters( 'sitevibe_baseline_tools', $read );
-	return isset( $read[ $name ] ) ? hash( 'sha256', wp_json_encode( perform( $read[ $name ], array_intersect_key( $args, array( 'id' => true ) ) ) ) ) : '';
+	return isset( $read[ $name ] ) ? hash( 'sha256', wp_json_encode( perform( $read[ $name ], array_intersect_key( $args, array( 'id' => true, 'target' => true, 'taxonomy' => true ) ) ) ) ) : '';
 }
 
 function enqueue( $name, $args, $key, $direct = false ) {
@@ -104,7 +123,18 @@ function decide( $id, $approve ) {
 				throw new \DomainException( 'Target changed since proposal. Submit a fresh proposal.' );
 			}
 			$result = perform( $row->tool, $args );
-			$outcome['result'] = array_intersect_key( $result, array_flip( array( 'id', 'updated_widget' ) ) );
+			$outcome['result'] = array_intersect_key( $result, array_flip( array( 'id', 'updated_widget', 'taxonomy' ) ) );
+			$post_type = catalog()[ $row->tool ]['post_type'] ?? null;
+			if ( str_starts_with( $row->tool, 'custom_content_' ) ) {
+				$post_type = $args['type'];
+			}
+			if ( $post_type ) {
+				$post = ! empty( $result['id'] ) ? get_post( $result['id'] ) : null;
+				if ( ! $post || $post->post_type !== $post_type ) {
+					throw new \DomainException( 'WordPress did not return a verifiable post ID. Inspect the target before retrying.' );
+				}
+				$outcome['readback'] = array( 'tool' => qualified_tool( site_tool_prefix(), 'content_read' ), 'arguments' => array( 'id' => $post->ID ), 'status' => $post->post_status );
+			}
 			$state = 'applied';
 		} catch ( \Throwable $error ) {
 			$state = 'failed';

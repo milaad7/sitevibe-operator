@@ -48,6 +48,11 @@ function dashboard() {
 		}
 		if ( get_current_user_id() === $config['owner'] ) {
 			connection_policy_form( $config );
+			echo '<details><summary>' . esc_html__( 'Manual OAuth client', 'sitevibe' ) . '</summary>';
+			form_start( 'issue_oauth' );
+			echo '<label>' . esc_html__( 'Paste the exact redirect URI copied from your assistant.', 'sitevibe' ) . ' <input type="url" dir="ltr" class="regular-text" name="redirect_uri" required></label>';
+			submit_button( __( 'Generate Client ID and secret', 'sitevibe' ), 'secondary' );
+			echo '</form></details>';
 			form_start( 'revoke' );
 			submit_button( __( 'Disconnect all clients', 'sitevibe' ), 'secondary' );
 			echo '</form>';
@@ -135,6 +140,19 @@ function control() {
 				wp_safe_redirect( 'https://chatgpt.com/plugins' );
 				exit;
 			}
+			break;
+		case 'issue_oauth':
+			$config = credential();
+			if ( ! is_ssl() || get_current_user_id() !== ( $config['owner'] ?? 0 ) ) {
+				wp_die( esc_html__( 'Connection owner required.', 'sitevibe' ), '', array( 'response' => 403 ) );
+			}
+			$uri = wp_unslash( $_POST['redirect_uri'] ?? '' );
+			if ( ! supported_callback( $uri ) ) {
+				wp_die( esc_html__( 'Unknown redirect URI. Copy it directly from the assistant.', 'sitevibe' ), '', array( 'response' => 400 ) );
+			}
+			$client = issue_oauth_client( $config, array( $uri ), 'manual' );
+			nocache_headers();
+			wp_die( '<p>' . esc_html__( 'Copy these values into the OAuth fields in your assistant. This secret is shown once.', 'sitevibe' ) . '</p><p>Client ID</p><code dir="ltr">' . esc_html( $client['client_id'] ) . '</code><p>Client secret</p><code dir="ltr">' . esc_html( $client['client_secret'] ) . '</code>', 'SiteVibe', array( 'response' => 200, 'back_link' => true ) );
 			break;
 		case 'policy':
 			$config = credential();

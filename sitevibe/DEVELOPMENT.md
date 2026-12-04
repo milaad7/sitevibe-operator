@@ -159,3 +159,21 @@ foreach ($lang in 'en_US','fa_IR','es_ES','de_DE') {
 برای آزمون، Elementor و Elementor Pro متعلق به خودتان را روی وردپرس یک‌بارمصرف نصب و مهاجرت‌های دیتابیس خود آنها را کامل کنید. با همان متغیرهای smoke.php، tests/theme-builder.php را اجرا کنید. آزمون ایجاد هدر، افزودن بخش و ویجت پویا، حفظ هویت ویجت هنگام جابه‌جایی، بازچینی، تغییر متن، رد مقصد نامعتبر، ذخیره و پاک‌سازی شروط، انتشار و تداخل با هدر دوم را بررسی می‌کند. برای آزمون این انتشار از WordPress 7.1.5، Elementor 4.4.1 و دو نصب جداگانهٔ Pro 3.24.4 و 4.4.0 در محیط محلی استفاده شد. کد یا بستهٔ Elementor Pro در خروجی GitHub یا ZIP وردپرس قرار ندارد.
 
 site_info نسخهٔ SiteVibe را نیز می‌دهد. در رد درخواست، خطای شناخته‌شدهٔ ابزار پیام عملیاتی دارد. برای استثنای پیش‌بینی‌نشدهٔ handler، شناسه‌ای در پاسخ و آخرین رخداد پیشخوان ثبت می‌شود. در خطای کشف ابزار JSON-RPC کد -32603 می‌دهد. برای خطاهای سطح شبکه، fatal پیش از handler یا پایان اجباری فرایند PHP، لاگ میزبان و کلاینت لازم است.
+
+## OAuth در نسخهٔ ۰٫۵٫۱
+
+SiteVibe برای شش خانوادهٔ callback مستند گوگل، آدرس واقعی درخواست را تطبیق می‌دهد. در ثبت پویا، حداکثر شش نشانی مشخص با برچسب HMAC به شناسهٔ کلاینت، دامنه و نسل اتصال مقید می‌شوند. شناسه‌های قدیمی ChatGPT و Claude همچنان پذیرفته می‌شوند. مالک می‌تواند یک کلاینت محرمانه با یک callback مشخص بسازد. رمز در پیشخوان یک‌بار نمایش داده می‌شود و در دیتابیس ذخیره نمی‌شود. همهٔ روش‌ها رضایت مالک و PKCE از نوع S256 لازم دارند. کلاینت محرمانه از روش ثبت‌شدهٔ Basic یا POST استفاده می‌کند. کلاینت دستی هر دو روش را می‌پذیرد. اگر Gemini پارامتر resource را حذف کند، منبع پیش‌فرض فقط endpoint همین نصب است. مقصد صریح ناسازگار رد می‌شود.
+
+برای کلاینت محرمانهٔ گوگل با offline_access، نوسازی همان توکن نوسازی را با تمدید مهلت ۳۰ روزه برمی‌گرداند. کلاینت عمومی یا غیرگوگلی از چرخش توکن استفاده می‌کند. حذف اتصال در پیشخوان، اعتبار نسل قبلی را پایان می‌دهد. [الزامات گوگل](https://developers.google.com/connected-apps/mcp/oauth)
+
+در محیط یک‌بارمصرف بخش آزمون، tests/oauth_cgi.py را برای متغیر SITEVIBE_TEST_CLIENT با مقادیر chatgpt، claude، gemini-basic، gemini-post، gemini-manual-basic و gemini-manual-post اجرا کنید. آزمون‌ها از discovery تا فرم مدیر، تطبیق نشانی بازگشت، نوسازی، رد کد مصرف‌شده و خواندن هویت از MCP را بررسی می‌کنند. این آزمون‌ها محلی‌اند. مشاهدهٔ پاسخ ابزار از داخل حساب یک ارائه‌دهنده، آزمون جداگانه‌ای است.
+## آزمون‌های نسخهٔ ۰٫۶٫۰
+
+در نصب یک‌بارمصرف با نشانی `https://sitevibe.example`، متغیرهای `SITEVIBE_TEST_WP` و `SITEVIBE_TEST_PHP` را مطابق بخش آزمون تنظیم کنید. با همان روش اجرای smoke، فایل `tests/discovery.php` یک ارائه‌دهندهٔ نمونه را ثبت می‌کند و کشف، مجوز، تأیید تغییر و بازخوانی نوع نوشتهٔ تازه را از MCP می‌آزماید. `tests/editorial.php` به ووکامرس، یواست و Elementor Pro نیاز دارد. این آزمون نوشتن و بازخوانی پیش‌نویس فارسی، متای دسته، تاکسنومی، یواست، نتیجهٔ Query واقعی Posts و رد پیشنهاد قدیمی را بررسی می‌کند. `python tests/public_html.py` به Python cryptography و PHP CGI نیاز دارد و روی HTTPS محلی پیوند و متن نوشته و برگه را پیش از اجرای جاوااسکریپت بررسی می‌کند.
+
+تعریف‌های تاکسنومی در گزینهٔ sitevibe_taxonomies نگهداری می‌شوند. فقط تعریف‌های ساخته‌شده با SiteVibe قابل تغییرند. برای توسعهٔ عملیات یک افزونه، تعریف عمومی WordPress Ability همراه schema و permission_callback امکان کشف در زمان اجرا می‌دهد. مقدار readonly برای مسیر خواندن لازم است. خروجی دلخواه عملیات نوشتنی در سابقه ذخیره نمی‌شود. نتیجهٔ پایدار را با ابزار خواندن ارائه‌دهنده بررسی کنید.
+
+
+### Native editorial types
+
+When a UI-visible project type lacks a standard editable REST route, content_types advertises the generic native tools and their type argument. Both paths use the site's queue and independently readable WordPress IDs. The native path uses the core post APIs and checks create, edit, publish and term-assignment capabilities. The sitevibe_native_editorial_type filter receives a boolean and WP_Post_Type. A trusted site integration can opt in an additional editorial type after checking how its provider validates and stores records. Vendor workflow types may require their own adapter. Use registered scalar post metadata with a REST schema and per-key authorization for provider-specific fields.

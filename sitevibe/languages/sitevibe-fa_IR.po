@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: SiteVibe Operator 0.5.0\n"
+"Project-Id-Version: SiteVibe Operator 0.5.1\n"
 "Language: fa_IR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -246,3 +246,45 @@ msgstr "مشاهدهٔ اسنیپت‌های پیش‌نویس"
 
 msgid "Last integration error"
 msgstr "آخرین خطای یکپارچه‌سازی"
+
+msgid "Manual OAuth client"
+msgstr "کلاینت دستی OAuth"
+
+msgid "Paste the exact redirect URI copied from your assistant."
+msgstr "نشانی بازگشت را دقیقاً همان‌طور که از دستیار کپی کرده‌اید وارد کنید."
+
+msgid "Generate Client ID and secret"
+msgstr "ساخت شناسه و رمز کلاینت"
+
+msgid "Unknown redirect URI. Copy it directly from the assistant."
+msgstr "نشانی بازگشت شناخته نشد. آن را از خود دستیار کپی کنید."
+
+msgid ""
+"Copy these values into the OAuth fields in your assistant. This secret is "
+"shown once."
+msgstr ""
+"این دو مقدار را در فیلدهای OAuth دستیار وارد کنید. رمز فقط همین بار نمایش "
+"داده می‌شود."
+
+msgid ""
+"Enable site access. In Gemini Connected Apps, add a custom app, paste the "
+"MCP URL above and select Next."
+msgstr ""
+"دسترسی سایت را فعال کنید. در بخش Connected Apps جمینای یک برنامهٔ سفارشی "
+"اضافه کنید، نشانی MCP بالا را وارد کنید و Next را بزنید."
+
+msgid ""
+"If automatic registration fails, select Copy redirect URI in Gemini. Paste "
+"it into Manual OAuth client below, then copy the generated Client ID and "
+"secret into Additional settings in Gemini."
+msgstr ""
+"اگر ثبت خودکار شکست خورد، در جمینای Copy redirect URI را بزنید. آدرس را در "
+"«کلاینت دستی OAuth» پایین صفحه وارد کنید. شناسه و رمز ساخته‌شده را در "
+"Additional settings جمینای وارد کنید."
+
+msgid ""
+"Approve on this WordPress site. Select the app with @ in Gemini and ask it "
+"to read the site name and URL."
+msgstr ""
+"دسترسی را در همین وردپرس تأیید کنید. در جمینای با @ برنامه را انتخاب کنید و "
+"بخواهید نام و نشانی سایت را بخواند."

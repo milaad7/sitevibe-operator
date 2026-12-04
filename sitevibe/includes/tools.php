@@ -14,6 +14,24 @@ function tool( $description, $props = array(), $required = array(), $cap = 'mana
 	return compact( 'description', 'props', 'required', 'cap', 'write', 'route', 'projection' );
 }
 
+function content_controllers() {
+	$result = array();
+	foreach ( get_post_types( array( 'public' => true, 'show_in_rest' => true ), 'objects' ) as $type ) {
+		if ( ! in_array( $type->name, array( 'post', 'page' ), true ) && ( $type->_builtin || ! post_type_supports( $type->name, 'editor' ) ) ) {
+			continue;
+		}
+		// Vendor-specific controllers may define different data and update semantics.
+		if ( ! empty( $type->rest_controller_class ) && 'WP_REST_Posts_Controller' !== $type->rest_controller_class ) {
+			continue;
+		}
+		if ( current_user_can( $type->cap->edit_posts ) ) {
+			$prefix = array( 'post' => 'posts', 'page' => 'pages' )[ $type->name ] ?? 'cpt_' . $type->name;
+			$result[ $prefix ] = $type;
+		}
+	}
+	return $result;
+}
+
 function catalog() {
 	$f = fields();
 	$id = $f['id'];
@@ -23,6 +41,14 @@ function catalog() {
 	$req = array( 'id' );
 	$t = array( 'site_info' => tool( 'Read site identity, active theme and integration availability.' ),
 		'inventory' => tool( 'List installed plugins and themes with versions and activation state.' ) );
+	require_once __DIR__ . '/editorial.php';
+	$t += editorial_tools( $f );
+	require_once __DIR__ . '/native-content.php';
+	$t += native_content_tools( $f );
+	if ( function_exists( 'wp_get_abilities' ) ) {
+		require_once __DIR__ . '/abilities.php';
+		$t += ability_tools( $f );
+	}
 	if ( wp_is_block_theme() ) {
 		foreach ( array( 'templates', 'template-parts' ) as $kind ) {
 			$prefix = str_replace( '-', '_', $kind );
@@ -34,24 +60,32 @@ function catalog() {
 			$t[ $prefix . '_update' ] = tool( 'Customize this block template using the Site Editor API. Changes can affect many public pages.', array( 'id' => $slug, 'content' => $long ), array( 'id', 'content' ), 'edit_theme_options', true, $route . '/{id}', $cols );
 		}
 	}
-	foreach ( array( 'posts' => 'edit_posts', 'pages' => 'edit_pages' ) as $type => $cap ) {
-		$route = '/wp/v2/' . $type;
+	$t['content_types'] = tool( 'Discover registered editorial types, including project portfolios with no REST route. Choose the returned create tool for the exact type.' );
+	foreach ( content_controllers() as $type => $object ) {
+		$cap = $object->cap->edit_posts;
+		$route = rest_get_route_for_post_type_items( $object->name );
 		$summary = array( 'id', 'title', 'status', 'modified_gmt', 'link' );
 		$t[ $type . '_list' ] = tool( 'Find ' . $type . ' including drafts. Ten per page.', $page, array(), $cap, false, $route, $summary );
 		$details = array_merge( $summary, array( 'content', 'excerpt', 'slug', 'featured_media' ) );
-		if ( 'posts' === $type ) {
-			$details = array_merge( $details, array( 'categories', 'tags' ) );
-		}
 		$t[ $type . '_read' ] = tool( 'Read editable fields and modification time.', array( 'id' => $id ), $req, $cap, false, $route . '/{id}', $details );
 		$data = array( 'title' => $text, 'content' => $long, 'excerpt' => $long, 'slug' => $text, 'featured_media' => array( 'type' => 'integer', 'minimum' => 0 ),
 			'status' => array( 'type' => 'string', 'enum' => array( 'draft', 'pending', 'publish', 'private' ) ) );
-		if ( 'posts' === $type ) {
-			$data['categories'] = $data['tags'] = array( 'type' => 'array', 'items' => $id, 'maxItems' => 50 );
+		foreach ( get_object_taxonomies( $object->name, 'objects' ) as $taxonomy ) {
+			if ( $taxonomy->show_in_rest && $taxonomy->public ) {
+				$field = $taxonomy->rest_base ?: $taxonomy->name;
+				$data[ $field ] = array( 'type' => 'array', 'items' => $id, 'maxItems' => 50 );
+				$t[ $type . '_read' ]['projection'][] = $field;
+			}
 		}
 		$t[ $type . '_create' ] = tool( 'Propose new content. Defaults to draft. Gutenberg block markup is supported.', $data, array( 'title' ), $cap, true, $route, $summary );
 		$t[ $type . '_update' ] = tool( 'Propose specific fields for an existing item.', array( 'id' => $id ) + $data, $req, $cap, true, $route . '/{id}', $summary );
-		$t[ $type . '_revisions' ] = tool( 'List recent saved revisions for this item.', array( 'id' => $id, 'page' => $id ), $req, $cap, false, $route . '/{id}/revisions', array( 'id', 'parent', 'date_gmt', 'title' ) );
-		$t[ $type . '_restore_revision' ] = tool( 'Restore a saved revision of the specified item after review.', array( 'id' => $id, 'revision' => $id ), array( 'id', 'revision' ), $cap, true );
+		if ( in_array( $type, array( 'posts', 'pages' ), true ) ) {
+			$t[ $type . '_revisions' ] = tool( 'List recent saved revisions for this item.', array( 'id' => $id, 'page' => $id ), $req, $cap, false, $route . '/{id}/revisions', array( 'id', 'parent', 'date_gmt', 'title' ) );
+			$t[ $type . '_restore_revision' ] = tool( 'Restore a saved revision of the specified item after review.', array( 'id' => $id, 'revision' => $id ), array( 'id', 'revision' ), $cap, true );
+		}
+		foreach ( array( '_list', '_read', '_create', '_update' ) as $operation ) {
+			$t[ $type . $operation ]['post_type'] = $object->name;
+		}
 	}
 	foreach ( array( 'tags', 'categories' ) as $type ) {
 		$route = '/wp/v2/' . $type;
@@ -70,7 +104,7 @@ function catalog() {
 		$t['wpcode_draft'] = tool( 'Save an inactive snippet in WPCode for review in its native editor.', array( 'title' => $text, 'code' => $long, 'code_type' => array( 'type' => 'string', 'enum' => array( 'html', 'css', 'php', 'js' ) ) ), array( 'title', 'code', 'code_type' ), 'wpcode_edit_snippets', true );
 	}
 	if ( class_exists( '\RankMath\Helper' ) && \RankMath\Helper::has_cap( 'onpage_general' ) ) {
-		$t['rank_math_read'] = tool( 'Read Rank Math SEO title, description and focus keyword for a post or page.', array( 'id' => $id ), $req, 'edit_posts' );
+		$t['rank_math_read'] = tool( 'Read Rank Math SEO title, description and focus keyword for an editable content record.', array( 'id' => $id ), $req, 'edit_posts' );
 		$t['rank_math_update'] = tool( 'Update one Rank Math metadata field.', array( 'id' => $id, 'field' => array( 'type' => 'string', 'enum' => array( 'title', 'description', 'focus_keyword' ) ), 'value' => $text ), array( 'id', 'field', 'value' ), 'edit_posts', true );
 	}
 	$t['theme_css_read'] = tool( 'Read the active theme’s Additional CSS.', array(), array(), 'edit_css' );
@@ -93,11 +127,13 @@ function catalog() {
 		}
 	}
 	if ( did_action( 'elementor/loaded' ) ) {
+		require_once __DIR__ . '/widget-query.php';
+		$t += widget_query_tools( $f );
 		$t['elementor_page_create'] = tool( 'Build a new draft Elementor page with native editable containers, headings and text widgets.', array(
 			'title' => $text,
 			'sections' => array( 'type' => 'array', 'minItems' => 1, 'maxItems' => 30, 'items' => array( 'type' => 'object', 'properties' => array( 'heading' => $text, 'body' => $long ), 'required' => array( 'heading', 'body' ), 'additionalProperties' => false ) ),
 		), array( 'title', 'sections' ), 'edit_pages', true );
-		$t['elementor_outline'] = tool( 'Read heading and text widgets on an Elementor page or Theme Builder template.', array( 'id' => $id ), $req, 'edit_pages' );
+		$t['elementor_outline'] = tool( 'Read heading and text widgets on an Elementor post, page or Theme Builder template.', array( 'id' => $id ), $req, 'edit_posts' );
 		$t['elementor_text'] = tool( 'Update one existing heading or text-editor widget by ID.', array( 'id' => $id, 'widget_id' => $text, 'text' => $long ), array( 'id', 'widget_id', 'text' ), 'edit_pages', true );
 	}
 	if ( class_exists( '\ElementorPro\Modules\ThemeBuilder\Module' ) && did_action( 'elementor/loaded' ) ) {
@@ -135,6 +171,26 @@ function perform( $name, $args ) {
 		throw new \DomainException( 'Tool unavailable or permission revoked.' );
 	}
 	validate_args( $def, $args );
+	if ( in_array( $name, array( 'content_meta_read', 'content_meta_update' ), true ) ) {
+		$id = $args['id'];
+		$type = get_post_type( $id );
+		if ( ! editorial_post_type( $type ) || ! current_user_can( 'edit_post', $id ) ) {
+			throw new \DomainException( 'An editable content record is required.' );
+		}
+		return editorial_meta_action( $name, 'post', $type, $id, $args );
+	}
+	if ( str_starts_with( $name, 'custom_content_' ) ) {
+		return native_content_action( $name, $args );
+	}
+	if ( in_array( $name, array( 'abilities_list', 'ability_describe', 'ability_read', 'ability_run' ), true ) ) {
+		return ability_action( $name, $args );
+	}
+	if ( in_array( $name, array( 'elementor_queries_read', 'elementor_query_update' ), true ) ) {
+		return widget_query_action( $name, $args );
+	}
+	if ( ! empty( $def['editorial'] ) ) {
+		return editorial_action( $name, $args );
+	}
 	if ( in_array( $name, array( 'posts_restore_revision', 'pages_restore_revision' ), true ) ) {
 		$revision = wp_get_post_revision( $args['revision'] );
 		$type = 'posts_restore_revision' === $name ? 'post' : 'page';
@@ -150,10 +206,10 @@ function perform( $name, $args ) {
 		$route = str_replace( '{id}', (string) ( $args['id'] ?? '' ), $def['route'] );
 		$request = new \WP_REST_Request( $def['write'] ? 'POST' : 'GET', $route );
 		unset( $args['id'] );
-		if ( in_array( $name, array( 'posts_create', 'pages_create', 'products_create' ), true ) ) {
+		if ( 'products_create' === $name || ( isset( $def['post_type'] ) && str_ends_with( $name, '_create' ) ) ) {
 			$args += array( 'status' => 'draft' );
 		}
-		if ( preg_match( '/^(posts|pages)_list$/', $name ) ) {
+		if ( isset( $def['post_type'] ) && str_ends_with( $name, '_list' ) ) {
 			$args['status'] = array( 'publish', 'draft', 'pending', 'private', 'future' );
 		}
 		$args['_fields'] = implode( ',', $def['projection'] );
@@ -173,6 +229,18 @@ function perform( $name, $args ) {
 		return array_is_list( $data ) ? array_map( $project, $data ) : $project( $data );
 	}
 	switch ( $name ) {
+		case 'content_types':
+			$result = array();
+			foreach ( content_controllers() as $prefix => $type ) {
+				$result[] = array( 'type' => $type->name, 'label' => $type->label, 'tool_prefix' => $prefix, 'create_tool' => qualified_tool( site_tool_prefix(), $prefix . '_create' ), 'read_tool' => qualified_tool( site_tool_prefix(), $prefix . '_read' ) );
+			}
+			foreach ( native_content_types() as $type ) {
+				$result[] = array( 'type' => $type->name, 'label' => $type->label, 'arguments' => array( 'type' => $type->name ),
+					'list_tool' => qualified_tool( site_tool_prefix(), 'custom_content_list' ), 'create_tool' => qualified_tool( site_tool_prefix(), 'custom_content_create' ),
+					'update_tool' => qualified_tool( site_tool_prefix(), 'custom_content_update' ), 'read_tool' => qualified_tool( site_tool_prefix(), 'content_read' ),
+					'taxonomies' => array_values( wp_list_pluck( wp_filter_object_list( get_object_taxonomies( $type->name, 'objects' ), array( 'show_ui' => true ) ), 'name' ) ) );
+			}
+			return $result;
 		case 'site_info':
 			return array( 'name' => get_bloginfo( 'name' ), 'url' => home_url(), 'sitevibe' => VERSION, 'theme_builder' => class_exists( '\ElementorPro\Modules\ThemeBuilder\Module' ), 'wordpress' => get_bloginfo( 'version' ), 'stylesheet' => get_stylesheet(), 'woocommerce' => class_exists( 'WooCommerce' ), 'elementor' => did_action( 'elementor/loaded' ) > 0 );
 		case 'inventory':
@@ -196,7 +264,7 @@ function perform( $name, $args ) {
 		case 'rank_math_read':
 		case 'rank_math_update':
 			$id = $args['id'];
-			if ( ! in_array( get_post_type( $id ), array( 'post', 'page' ), true ) || ! current_user_can( 'edit_post', $id ) ) {
+			if ( ! editorial_post_type( get_post_type( $id ) ) || ! current_user_can( 'edit_post', $id ) ) {
 				throw new \DomainException( 'Editable post or page required.' );
 			}
 			if ( 'rank_math_update' === $name ) {
@@ -291,8 +359,8 @@ function import_image( $args ) {
 function elementor_widget( $args ) {
 	$id = $args['id'];
 	$template = 'elementor_library' === get_post_type( $id ) && current_user_can( 'edit_theme_options' ) && class_exists( '\ElementorPro\Modules\ThemeBuilder\Module' ) && \ElementorPro\Modules\ThemeBuilder\Module::instance()->get_document( $id );
-	if ( ( 'page' !== get_post_type( $id ) && ! $template ) || ! current_user_can( 'edit_post', $id ) ) {
-		throw new \DomainException( 'Editable Elementor page or theme template required.' );
+	if ( ( ! in_array( get_post_type( $id ), array( 'page', 'post' ), true ) && ! $template ) || ! current_user_can( 'edit_post', $id ) ) {
+		throw new \DomainException( 'Editable Elementor post, page or theme template required.' );
 	}
 	$doc = \Elementor\Plugin::$instance->documents->get( $id );
 	if ( ! $doc || ! $doc->is_built_with_elementor() || ! $doc->is_editable_by_current_user() ) {

@@ -30,16 +30,18 @@ resource = session.pop("resource")
 cookie = "; ".join(f"{k}={v}" for k, v in session.items())
 
 
-def dispatch(script, query="", body=None, authenticated=False, content_type="application/x-www-form-urlencoded", bearer=None):
+def dispatch(script, query="", body=None, authenticated=False, content_type="application/x-www-form-urlencoded", bearer=None, basic=None, request_path=None):
     data = (body or "").encode()
     environ = dict(os.environ, REDIRECT_STATUS="200", SCRIPT_FILENAME=str(wp / script),
                    SCRIPT_NAME="/" + script, HTTP_HOST=host, SERVER_NAME=host, HTTPS="on",
                    SERVER_PORT="443", SERVER_PROTOCOL="HTTP/1.1", GATEWAY_INTERFACE="CGI/1.1",
                    REMOTE_ADDR="127.0.0.1", REQUEST_METHOD="POST" if body is not None else "GET",
-                   REQUEST_URI="/" + script + "?" + query, QUERY_STRING=query,
+                   REQUEST_URI=request_path or ("/" + script + "?" + query), QUERY_STRING=query,
                    CONTENT_LENGTH=str(len(data)), CONTENT_TYPE=content_type, DOCUMENT_ROOT=str(wp))
     if authenticated:
         environ["HTTP_COOKIE"] = cookie
+    if basic:
+        environ["HTTP_AUTHORIZATION"] = "Basic " + base64.b64encode((":".join(basic)).encode()).decode()
     if bearer:
         environ["HTTP_AUTHORIZATION"] = "Bearer " + bearer
     raw = subprocess.check_output([cgi], env=environ, input=data, cwd=wp)
@@ -81,18 +83,51 @@ try:
     assert issue and "_wpnonce" in issue, "Missing issue form in site dashboard"
     headers, _ = dispatch("wp-admin/admin-post.php", body=urlencode(issue), authenticated=True)
     assert headers["Location"] == "https://chatgpt.com/plugins"
-    callback = ("https://claude.ai/api/mcp/auth_callback" if os.environ.get("SITEVIBE_TEST_CLIENT") == "claude"
-                else "https://chatgpt.com/connector/oauth/qa-client")
+    variant = os.environ.get("SITEVIBE_TEST_CLIENT", "chatgpt")
+    google = variant.startswith("gemini")
+    manual = variant.startswith("gemini-manual")
+    use_basic = variant in {"gemini-basic", "gemini-manual-basic"}
+    callback = ("https://oauth-redirect.googleusercontent.com/r/sitevibe-qa" if google else
+                "https://claude.ai/api/mcp/auth_callback" if variant == "claude" else
+                "https://chatgpt.com/connector/oauth/qa-client")
+    _, metadata = dispatch("index.php", request_path="/sitevibe-auth/.well-known/oauth-authorization-server")
+    metadata = json.loads(metadata)
+    assert "S256" in metadata["code_challenge_methods_supported"]
+    assert "client_secret_basic" in metadata["token_endpoint_auth_methods_supported"]
+    assert metadata["registration_endpoint"] and metadata["token_endpoint"]
     reg = urlencode({"rest_route": "/sitevibe/v1/register"})
     _, invalid = dispatch("index.php", reg, json.dumps({"redirect_uris": ["https://other.example/cb"]}), content_type="application/json")
-    assert json.loads(invalid)["error"] == "invalid_client_metadata"
-    _, registration = dispatch("index.php", reg, json.dumps({"redirect_uris": [callback], "token_endpoint_auth_method": "none"}), content_type="application/json")
-    client_id = json.loads(registration)["client_id"]
+    assert json.loads(invalid)["error"] == "invalid_redirect_uri"
+    alternate = "https://oauth-redirect-test.googleusercontent.com/a/sitevibe-qa"
+    if manual:
+        _, dashboard = dispatch("wp-admin/admin.php", "page=sitevibe", authenticated=True)
+        for html in re.findall(r"<form\b[^>]*>.*?</form>", dashboard, flags=re.S | re.I):
+            fields = Inputs()
+            fields.feed(html)
+            if fields.values.get("op") == "issue_oauth":
+                break
+        assert fields.values.get("op") == "issue_oauth"
+        fields.values["redirect_uri"] = callback
+        _, page = dispatch("wp-admin/admin-post.php", body=urlencode(fields.values), authenticated=True)
+        client_id, secret = re.findall(r'<code dir="ltr">([^<]+)</code>', page)
+    else:
+        method = ("client_secret_basic" if use_basic else "client_secret_post") if google else "none"
+        registration_body = {"redirect_uris": [callback, alternate] if google else [callback]}
+        if not use_basic:
+            registration_body["token_endpoint_auth_method"] = method
+        _, result = dispatch("index.php", reg, json.dumps(registration_body), content_type="application/json")
+        registration = json.loads(result)
+        assert registration["token_endpoint_auth_method"] == method
+        client_id, secret = registration["client_id"], registration.get("client_secret", "")
     verifier = secrets.token_urlsafe(48)
     challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).decode().rstrip("=")
     auth = dict(action="sitevibe_authorize", client_id=client_id, resource=resource,
                 response_type="code", scope="site:operate offline_access", state="state+round/test",
                 code_challenge_method="S256", code_challenge=challenge, redirect_uri=callback)
+    if google:
+        del auth["resource"]
+    _, denied = dispatch("wp-admin/admin-post.php", urlencode(dict(auth, redirect_uri=callback + "-other")), authenticated=True)
+    assert "sitevibe_consent_" not in denied and 'name="code_challenge"' not in denied
     _, page = dispatch("wp-admin/admin-post.php", urlencode(auth), authenticated=True)
     form = Inputs()
     form.feed(page)
@@ -106,20 +141,40 @@ try:
                          redirect_uri=callback, resource=resource, grant_type="authorization_code",
                          code_verifier=verifier)
     query = urlencode({"rest_route": "/sitevibe/v1/token"})
-    _, payload = dispatch("index.php", query, urlencode(token_payload))
-    refresh = json.loads(payload)["refresh_token"]
-    renewal = urlencode(dict(client_id=client_id, grant_type="refresh_token", refresh_token=refresh))
-    _, renewed = dispatch("index.php", query, renewal)
-    token = json.loads(renewed)["access_token"]
-    _, replay = dispatch("index.php", query, renewal)
-    assert json.loads(replay)["error"] == "invalid_grant"
+    if google:
+        del token_payload["resource"]
+
+    def token_request(fields, credential=secret):
+        fields = dict(fields)
+        basic = None
+        if use_basic:
+            basic = (fields.pop("client_id"), credential)
+        elif credential:
+            fields["client_secret"] = credential
+        return json.loads(dispatch("index.php", query, urlencode(fields), basic=basic)[1])
+
+    assert "error" in token_request(dict(token_payload, code_verifier="Z" * 64))
+    assert "error" in token_request(dict(token_payload, resource="https://other.example/mcp"))
+    if google:
+        assert "error" in token_request(token_payload, "wrong-secret")
+        assert "error" in token_request(dict(token_payload, redirect_uri=alternate))
+    tokens = token_request(token_payload)
+    refresh = tokens["refresh_token"]
+    assert "error" in token_request(token_payload)
+    renewal = dict(client_id=client_id, grant_type="refresh_token", refresh_token=refresh)
+    renewed = token_request(renewal)
+    token = renewed["access_token"]
+    if google:
+        assert renewed["refresh_token"] == refresh and "access_token" in token_request(renewal)
+    else:
+        assert token_request(renewal)["error"] == "invalid_grant"
     query = urlencode({"rest_route": "/sitevibe/v1/mcp"})
     rpc = dict(jsonrpc="2.0", id=1, method="tools/call", params=dict(name="site_info", arguments={}))
     _, payload = dispatch("index.php", query, json.dumps(rpc), content_type="application/json", bearer=token)
     assert json.loads(json.loads(payload)["result"]["content"][0]["text"])["name"] == "QA"
     _, dashboard = dispatch("wp-admin/admin.php", "page=sitevibe", authenticated=True)
     assert "Last OAuth identity check" in dashboard
-    print("Consent form, callback state, code exchange and authenticated CGI tool call passed.")
+    print(f"{variant}: discovery, consent, code exchange, refresh and site identity passed.")
 finally:
     subprocess.run([php, "-r", "require 'wp-load.php'; delete_option('sitevibe_access');"], cwd=wp, check=True)
 

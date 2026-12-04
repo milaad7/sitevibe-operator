@@ -10,6 +10,15 @@ wp_set_current_user( 1 );
 $key = bin2hex( random_bytes( 32 ) );
 $cfg = array( 'owner' => 1, 'key_hash' => hash( 'sha256', $key ), 'client_id' => 'test', 'secret_hash' => hash( 'sha256', 'local-secret' ), 'redirect' => 'https://client.example/callback' );
 update_option( 'sitevibe_access', $cfg );
+$legacy_callback = 'https://chatgpt.com/connector/oauth/qa-legacy';
+$label = 'none.' . str_repeat( 'a', 32 );
+$legacy_client = $label . '.' . SiteVibe\registration_mac( $label, $legacy_callback, $cfg );
+sv_check( 'none' === SiteVibe\client_method( $cfg, $legacy_client, $legacy_callback ), 'Pre-upgrade DCR registration retained' );
+foreach ( array( '', '-sandbox', '-test' ) as $host_suffix ) {
+	foreach ( array( 'a', 'r' ) as $path ) {
+		sv_check( SiteVibe\google_callback( 'https://oauth-redirect' . $host_suffix . '.googleusercontent.com/' . $path . '/qa-site' ), 'Documented Google redirect family' );
+	}
+}
 wp_set_current_user( 0 );
 function sv_rpc( $method, $params, $token ) {
 	$r = new WP_REST_Request( 'POST', '/sitevibe/v1/mcp' );

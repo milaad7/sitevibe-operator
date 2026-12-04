@@ -7,6 +7,7 @@ function uninstall_site() {
 	global $wpdb;
 	delete_metadata( 'user', 0, $wpdb->prefix . 'sitevibe_clients', '', true );
 	delete_option( 'sitevibe_access' );
+	delete_option( 'sitevibe_taxonomies' );
 	delete_option( 'sitevibe_verified_client' );
 	delete_option( 'sitevibe_last_incident' );
 	delete_option( 'sitevibe_identity_read' );
