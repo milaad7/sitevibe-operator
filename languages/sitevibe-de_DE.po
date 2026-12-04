@@ -1,0 +1,297 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: SiteVibe Operator 0.5.1\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: sitevibe\n"
+
+msgid "Activate SiteVibe separately on each site."
+msgstr "SiteVibe für jede Website einzeln aktivieren."
+
+msgid "An OAuth client has successfully used a tool on this site."
+msgstr "Ein OAuth-Client hat ein Werkzeug auf dieser Website verwendet."
+
+msgid "Applied"
+msgstr "Angewendet"
+
+msgid "Apply permitted changes directly"
+msgstr "Erlaubte Änderungen direkt anwenden"
+
+msgid "Approve and apply"
+msgstr "Genehmigen und anwenden"
+
+msgid "Approve connection"
+msgstr "Verbindung genehmigen"
+
+msgid "Assistant keys"
+msgstr "Assistentenschlüssel"
+
+msgid "Assistant name"
+msgstr "Name des Assistenten"
+
+msgid ""
+"Authorize this assistant with the permissions configured for this site."
+msgstr ""
+"Diesen Assistenten mit den für diese Website festgelegten Berechtigungen "
+"zulassen."
+
+msgid "Cannot issue authorization code."
+msgstr "Der Autorisierungscode konnte nicht ausgestellt werden."
+
+msgid ""
+"Choose OAuth and automatic registration (DCR). Leave the client ID and "
+"secret empty. Sign in to this WordPress site as the connection owner, "
+"approve access and finish adding the app."
+msgstr ""
+"Wähle OAuth und automatische Registrierung (DCR). Lass Client-ID und "
+"Geheimnis leer. Melde dich in WordPress als Inhaber der Verbindung an, "
+"genehmige den Zugriff und schließe die Einrichtung ab."
+
+msgid ""
+"Choose OAuth, Sign in now and Register automatically. Approve in WordPress, "
+"then enable this connector in the conversation."
+msgstr ""
+"Wähle OAuth, Sign in now und Register automatically. Genehmige den Zugriff "
+"in WordPress und aktiviere den Konnektor im Chat."
+
+msgid "Connect an assistant"
+msgstr "Assistent verbinden"
+
+msgid "Connection guide"
+msgstr "Verbindung einrichten"
+
+msgid "Connection owner required."
+msgstr "Nur der Inhaber der Verbindung kann diese Aktion ausführen."
+
+msgid "Could not create client key."
+msgstr "Der Clientschlüssel konnte nicht erstellt werden."
+
+msgid ""
+"Create a separate connection for each site in the same AI account. Use the "
+"site domain in its name."
+msgstr ""
+"Lege im selben KI-Konto für jede Website eine Verbindung an und verwende die"
+" Domain im Namen."
+
+msgid "Create assistant key"
+msgstr "Schlüssel für den Assistenten erstellen"
+
+msgid "Disconnect all clients"
+msgstr "Alle Clients trennen"
+
+msgid "Enable site access"
+msgstr "Website-Zugriff aktivieren"
+
+msgid ""
+"Enable site access below. In Claude, open Customize → Connectors and add a "
+"custom web connector. Enter this site’s name and MCP address."
+msgstr ""
+"Aktiviere unten den Zugriff. Öffne in Claude Customize → Connectors und "
+"erstelle einen eigenen Web-Konnektor mit dem Namen und der MCP-Adresse "
+"dieser Website."
+
+msgid ""
+"Enable site access. Under Assistant keys, enter a label for this client, "
+"choose Read only for your first test, and create the key."
+msgstr ""
+"Aktiviere den Zugriff. Gib unter Assistentenschlüssel einen Namen ein, wähle"
+" für den ersten Test Nur lesen und erstelle den Schlüssel."
+
+msgid "Failed"
+msgstr "Fehlgeschlagen"
+
+msgid "Forbidden"
+msgstr "Zugriff verweigert"
+
+msgid "HTTPS required."
+msgstr "HTTPS ist erforderlich."
+
+msgid ""
+"If a different site answers, refresh the tool list and select only the "
+"intended connector. If a change is pending, open its entry in the history "
+"below to review it."
+msgstr ""
+"Wenn eine andere Website antwortet, aktualisiere die Werkzeugliste und wähle"
+" nur den richtigen Konnektor. Offene Änderungen kannst du unten im Verlauf "
+"prüfen."
+
+msgid ""
+"In Claude Code, approve the project server when prompted. In Gemini CLI, "
+"open the project from a folder you trust and confirm folder trust when "
+"prompted."
+msgstr ""
+"Bestätige in Claude Code den Projektserver, wenn du dazu aufgefordert wirst."
+" Starte Gemini CLI in einem vertrauenswürdigen Projektordner und bestätige "
+"die Ordnerfreigabe."
+
+msgid "Invalid SiteVibe authorization request."
+msgstr "Die SiteVibe-Autorisierungsanfrage ist ungültig."
+
+msgid "Invalid access policy."
+msgstr "Die Zugriffsregel ist ungültig."
+
+msgid "Invalid client label or scope."
+msgstr "Name oder Zugriffsbereich des Clients ungültig."
+
+msgid ""
+"Keep this key in your client’s private configuration. It is shown only once."
+msgstr ""
+"Bewahre diesen Schlüssel in der privaten Client-Konfiguration auf. Er wird "
+"nur einmal angezeigt."
+
+msgid "Last OAuth identity check"
+msgstr "Letzte Identitätsprüfung über OAuth"
+
+msgid ""
+"Merge this server entry into your settings file, preserving existing "
+"connections."
+msgstr ""
+"Ergänze diesen Servereintrag in der Konfigurationsdatei und behalte "
+"bestehende Verbindungen bei."
+
+msgid "Newer"
+msgstr "Neuer"
+
+msgid "No requests yet."
+msgstr "Noch keine Anfragen."
+
+msgid "Older"
+msgstr "Älter"
+
+msgid "Open ChatGPT apps"
+msgstr "ChatGPT-Apps öffnen"
+
+msgid ""
+"Open ChatGPT apps using the button below. In app settings, create a custom "
+"MCP app and paste the HTTPS address shown above. Availability depends on "
+"your workspace."
+msgstr ""
+"Öffne die ChatGPT-Apps über die Schaltfläche unten. Erstelle in den "
+"Einstellungen eine eigene MCP-App und füge die HTTPS-Adresse von oben ein. "
+"Die Verfügbarkeit hängt vom Arbeitsbereich ab."
+
+msgid "Pending review"
+msgstr "Prüfung ausstehend"
+
+msgid "Primary and OAuth permissions"
+msgstr "Berechtigungen für Hauptzugang und OAuth"
+
+msgid "Processing"
+msgstr "In Bearbeitung"
+
+msgid "Read only"
+msgstr "Nur lesen"
+
+msgid "Reject request"
+msgstr "Anfrage ablehnen"
+
+msgid "Rejected"
+msgstr "Abgelehnt"
+
+msgid "Requests and change history"
+msgstr "Anfragen und Änderungsverlauf"
+
+msgid ""
+"Restart the client from that environment and run /mcp to inspect the "
+"available tools."
+msgstr ""
+"Starte den Client aus dieser Umgebung neu und prüfe die verfügbaren "
+"Werkzeuge mit /mcp."
+
+msgid "Review changes in WordPress"
+msgstr "Änderungen in WordPress prüfen"
+
+msgid "Revoke this key"
+msgstr "Diesen Schlüssel widerrufen"
+
+msgid "Save permissions"
+msgstr "Berechtigungen speichern"
+
+msgid ""
+"Save the key in the environment variable below on the computer running the "
+"client. Keep its value out of chats and source control."
+msgstr ""
+"Speichere den Schlüssel auf dem Client-Rechner in der folgenden "
+"Umgebungsvariable. Halte den Wert aus Chats und Versionsverwaltung heraus."
+
+msgid ""
+"Select this connector in a new chat. Ask it to run the tool below and return"
+" the site name and URL. Compare the returned URL with the one below before "
+"requesting changes."
+msgstr ""
+"Wähle diesen Konnektor in einem neuen Chat. Lass das folgende Werkzeug den "
+"Namen und die URL abrufen. Vergleiche die URL vor der ersten Änderung mit "
+"der hier angezeigten Adresse."
+
+msgid "Set up and open ChatGPT"
+msgstr "Einrichten und ChatGPT öffnen"
+
+msgid "Site access is enabled. Verify the destination in your assistant."
+msgstr "Der Zugriff ist aktiviert. Prüfe die Zielwebsite im Assistenten."
+
+msgid "Site identity tool"
+msgstr "Werkzeug zur Website-Identifikation"
+
+msgid "SiteVibe settings"
+msgstr "SiteVibe-Einstellungen"
+
+msgid "Snippet drafts"
+msgstr "Codeentwürfe"
+
+msgid "Upload preview"
+msgstr "Upload-Vorschau"
+
+msgid "Verify the destination"
+msgstr "Zielwebsite prüfen"
+
+msgid "View snippet drafts"
+msgstr "Codeentwürfe anzeigen"
+
+msgid "Last integration error"
+msgstr "Letzter Integrationsfehler"
+
+msgid "Manual OAuth client"
+msgstr "Manueller OAuth-Client"
+
+msgid "Paste the exact redirect URI copied from your assistant."
+msgstr "Füge die genaue, aus dem Assistenten kopierte Weiterleitungs-URI ein."
+
+msgid "Generate Client ID and secret"
+msgstr "Client-ID und Geheimnis erzeugen"
+
+msgid "Unknown redirect URI. Copy it directly from the assistant."
+msgstr ""
+"Unbekannte Weiterleitungs-URI. Kopiere sie direkt aus dem Assistenten."
+
+msgid ""
+"Copy these values into the OAuth fields in your assistant. This secret is "
+"shown once."
+msgstr ""
+"Kopiere diese Werte in die OAuth-Felder des Assistenten. Das Geheimnis wird "
+"nur einmal angezeigt."
+
+msgid ""
+"Enable site access. In Gemini Connected Apps, add a custom app, paste the "
+"MCP URL above and select Next."
+msgstr ""
+"Aktiviere den Website-Zugriff. Füge in Gemini unter Connected Apps eine "
+"eigene App hinzu, trage die MCP-URL ein und wähle Next."
+
+msgid ""
+"If automatic registration fails, select Copy redirect URI in Gemini. Paste "
+"it into Manual OAuth client below, then copy the generated Client ID and "
+"secret into Additional settings in Gemini."
+msgstr ""
+"Falls die automatische Registrierung fehlschlägt, wähle in Gemini Copy "
+"redirect URI. Füge die URI unter Manueller OAuth-Client ein und übertrage ID"
+" und Geheimnis in Additional settings in Gemini."
+
+msgid ""
+"Approve on this WordPress site. Select the app with @ in Gemini and ask it "
+"to read the site name and URL."
+msgstr ""
+"Genehmige den Zugriff in WordPress. Wähle die App in Gemini mit @ aus und "
+"frage nach Namen und URL der Website."
