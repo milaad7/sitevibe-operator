@@ -11,3 +11,39 @@ jobs:
         run: find sitevibe -name '*.php' -print0 | xargs -0 -n1 php -l
       - name: Build and verify ZIP files
         run: python3 tools/package.py
+
+  oauth:
+    runs-on: ubuntu-24.04
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_DATABASE: sitevibe
+          MYSQL_ROOT_PASSWORD: qa-local-only
+        ports:
+          - 3306:3306
+        options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PHP CGI and create a disposable WordPress site
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y php-cli php-cgi php-mysql php-mbstring php-xml php-curl
+          curl -fsSL https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar -o "$RUNNER_TEMP/wp-cli.phar"
+          export SITEVIBE_TEST_WP="$RUNNER_TEMP/wordpress"
+          mkdir -p "$SITEVIBE_TEST_WP"
+          wp() { /usr/bin/php "$RUNNER_TEMP/wp-cli.phar" --path="$SITEVIBE_TEST_WP" "$@"; }
+          wp core download
+          wp config create --dbname=sitevibe --dbuser=root --dbpass=qa-local-only --dbhost=127.0.0.1
+          wp core install --url=https://sitevibe.example --title=QA --admin_user=qa --admin_password=qa-local-only --admin_email=qa@example.com --skip-email
+          cp -r sitevibe "$SITEVIBE_TEST_WP/wp-content/plugins/"
+          wp plugin activate sitevibe
+          echo "SITEVIBE_TEST_WP=$SITEVIBE_TEST_WP" >> "$GITHUB_ENV"
+          echo 'SITEVIBE_TEST_PHP=/usr/bin/php' >> "$GITHUB_ENV"
+      - name: Test discovery, consent, token exchange and site identity
+        run: |
+          for client in chatgpt claude gemini-basic gemini-post gemini-manual-basic gemini-manual-post; do
+            SITEVIBE_TEST_CLIENT="$client" python3 tests/oauth_cgi.py
+          done
+      - name: Test native projects and provider discovery
+        run: /usr/bin/php -r "define('SITEVIBE_TEST', true); require 'tests/discovery.php';"
